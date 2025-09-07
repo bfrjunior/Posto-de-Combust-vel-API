@@ -1,5 +1,7 @@
 package com.fernando_rocha.posto_combustivel.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.fernando_rocha.posto_combustivel.infrastructure.entities.BombasDeCombustivel;
@@ -16,6 +18,10 @@ public class BombaDeCombustivelService {
 
     public void criar(BombasDeCombustivel bombasDeCombustivel) {
         bombaDeCombustiveRepostory.save(bombasDeCombustivel);
+    }
+
+    public List<BombasDeCombustivel> buscarBombasDeCombustivel() {
+        return bombaDeCombustiveRepostory.findAll();
     }
 
     public BombasDeCombustivel buscarBombaCombustivelPorId(Integer id) {
